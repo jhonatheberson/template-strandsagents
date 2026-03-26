@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img alt="AWS Agent Core" title="#AWSAgentCore" src="./assets/web.svg" />
+    <img alt="AWS Agent Core" title="#AWSAgentCore" src="./assets/home-mobile.png" />
 </h1>
 
 <h1 align="center">
@@ -33,7 +33,7 @@
 </p>
 
 <h4 align="center">
-	 Status: development
+  Status: development
 </h4>
 
 <p align="center">
@@ -116,6 +116,7 @@
 ### Pipelines
 
 **RAG Pipeline**
+
 ```
 User → Orchestrator → [rag_query] → Retriever → Reasoning (with context) → Response
                                          ↓ (fallback if no results)
@@ -123,11 +124,13 @@ User → Orchestrator → [rag_query] → Retriever → Reasoning (with context)
 ```
 
 **General Pipeline**
+
 ```
 User → Orchestrator → [general_query] → Reasoning (no context) → Response
 ```
 
 **Tool Pipeline**
+
 ```
 User → Orchestrator → [tool_action] → Tool Agent → Reasoning (with result) → Response
 ```
@@ -227,6 +230,7 @@ $ uv run python main.py --log-format console
 ### Usage Examples
 
 **RAG Query (Knowledge Base)**
+
 ```
 You: What is the company's vacation policy?
   → Orchestrator classifies: rag_query (confidence: 0.92)
@@ -236,6 +240,7 @@ Assistant: Based on the company policy documents, employees are entitled to...
 ```
 
 **Tool Action (CEP Lookup)**
+
 ```
 You: Qual o endereço do CEP 01001-000?
   → Orchestrator classifies: tool_action (confidence: 0.95)
@@ -245,6 +250,7 @@ Assistant: O CEP 01001-000 corresponde a: Praça da Sé, lado ímpar — Sé, S�
 ```
 
 **General Query**
+
 ```
 You: Explain the difference between REST and GraphQL
   → Orchestrator classifies: general_query (confidence: 0.95)
@@ -253,6 +259,7 @@ Assistant: REST and GraphQL are two different approaches to API design...
 ```
 
 **Fallback (RAG failure)**
+
 ```
 You: What is the quantum computing roadmap?
   → Orchestrator classifies: rag_query (confidence: 0.7)
@@ -660,9 +667,9 @@ S3 Bucket (documents) → Bedrock KB (embedding + indexing) → RetrieverAgent (
 | **Chunking strategy** | Fixed size, 300–500 tokens | Smaller chunks = higher relevance scores |
 | **Overlap** | 20% | Prevents context being split mid-sentence |
 
-3. Add a **data source** (S3 bucket) and upload your documents (PDF, TXT, MD, HTML, CSV, DOC)
+1. Add a **data source** (S3 bucket) and upload your documents (PDF, TXT, MD, HTML, CSV, DOC)
 
-4. Click **Sync** to index the documents
+2. Click **Sync** to index the documents
 
 #### 3.2 Connecting the Knowledge Base to the project
 
